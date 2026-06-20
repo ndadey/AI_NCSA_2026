@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI in Large-Scale Assessment | Center for Assessment</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet" />
+  <style>
+    /* Reset */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    /* Official CFA Brand Tokens
+       Primary Green  #00A84F  (PANTONE 354)
+       Near-Black     #231f20  (PANTONE Black C)
+       Secondary Green#6BBE4A  (PMS 360)
+       Light Green    #ACD58F  (PMS 358)
+       Cool Gray      #EBEBEB  (PMS Cool Gray 1)
+    */
+    :root {
+      --green:       #00A84F;
+      --green-dark:  #007141;
+      --green-mid:   #6BBE4A;
+      --green-light: #ACD58F;
+      --black:       #231f20;
+      --gray-cool:   #EBEBEB;
+      --gray-mid:    #929183;
+      --text:        #2b2b2b;
+      --white:       #ffffff;
+      --max:         1080px;
+      --font:        'Open Sans', Arial, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--text);
+      background: var(--white);
+    }
+
+    /* Nav */
+    header {
+      background: var(--white);
+      border-bottom: 3px solid var(--green);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 1px 6px rgba(0,0,0,0.07);
+    }
+    .nav-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 0.75rem 1.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+    }
+    .logo-link {
+      display: flex;
+      align-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .logo-link img {
+      height: 44px;
+      width: auto;
+      display: block;
+    }
+    nav { display: flex; gap: 1.5rem; align-items: center; }
+    nav a {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--black);
+      text-decoration: none;
+    }
+    nav a:hover { color: var(--green); }
+
+    /* Hero -- slim */
+    .hero {
+      background: var(--black);
+      color: var(--white);
+      padding: 2rem 1.5rem;
+    }
+    .hero-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.25rem;
+    }
+    .hero-bar {
+      width: 5px;
+      min-height: 70px;
+      align-self: stretch;
+      background: var(--green);
+      border-radius: 3px;
+      flex-shrink: 0;
+    }
+    .hero-eyebrow {
+      font-size: 0.67rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--green-mid);
+      margin-bottom: 0.35rem;
+    }
+    .hero h1 {
+      font-size: clamp(1.2rem, 3vw, 1.65rem);
+      font-weight: 700;
+      line-height: 1.25;
+      margin-bottom: 0.45rem;
+    }
+    .hero-meta {
+      font-size: 0.82rem;
+      color: #aaa;
+    }
+    .hero-meta strong { color: #ddd; }
+
+    /* Green accent stripe */
+    .accent-line { height: 3px; background: var(--green); }
+
+    /* Main */
+    main {
+      max-width: var(--max);
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem;
+    }
+
+    /* Section label */
+    .section-label {
+      font-size: 0.67rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--green);
+      margin-bottom: 0.35rem;
+    }
+    h2 {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--black);
+      margin-bottom: 1.4rem;
+    }
+
+    /* Resource cards */
+    .resources {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.5rem;
+      margin-bottom: 3rem;
+    }
+    .card {
+      border: 1px solid var(--gray-cool);
+      border-radius: 3px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 6px 20px rgba(0,0,0,0.11);
+      transform: translateY(-2px);
+    }
+    .card-img {
+      width: 100%;
+      height: 155px;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      background: var(--gray-cool);
+    }
+    .card-img-placeholder {
+      width: 100%;
+      height: 155px;
+      background: linear-gradient(135deg, #00A84F 0%, #007141 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      gap: 0.5rem;
+      color: white;
+    }
+    .card-img-placeholder svg { width: 44px; height: 44px; opacity: 0.9; }
+    .card-img-placeholder span {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      opacity: 0.85;
+    }
+    .card-type {
+      background: var(--black);
+      color: var(--white);
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      padding: 0.32rem 0.85rem;
+    }
+    .card-body {
+      padding: 1.1rem 1.2rem 1.4rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    .card h3 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.4;
+      margin-bottom: 0.5rem;
+    }
+    .card p {
+      font-size: 0.84rem;
+      color: #4a4a4a;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .card-cta {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 1rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .card-cta::after { content: ' \2192'; }
+
+    /* Divider */
+    hr.divider { border: none; border-top: 1px solid var(--gray-cool); margin: 0 0 2.5rem; }
+
+    /* Blog grid */
+    .blog-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 1.25rem;
+      margin-bottom: 2rem;
+    }
+    .blog-card {
+      border: 1px solid var(--gray-cool);
+      border-radius: 3px;
+      padding: 1.1rem 1.2rem 1.4rem;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: box-shadow 0.2s, transform 0.15s;
+    }
+    .blog-card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.09);
+      transform: translateY(-2px);
+    }
+    .blog-meta {
+      font-size: 0.72rem;
+      color: #777;
+      margin-bottom: 0.45rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+    .blog-tag {
+      background: var(--green);
+      color: white;
+      font-size: 0.6rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      padding: 0.15rem 0.45rem;
+      border-radius: 2px;
+    }
+    .blog-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.4;
+      margin-bottom: 0.45rem;
+    }
+    .blog-card p {
+      font-size: 0.82rem;
+      color: #4a4a4a;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .blog-link {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 0.85rem;
+      font-size: 0.73rem;
+      font-weight: 700;
+      color: var(--green);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+    .blog-link::after { content: ' \2192'; }
+
+    .view-all-wrap { text-align: center; margin-top: 1.5rem; margin-bottom: 1rem; }
+    .btn-outline {
+      display: inline-block;
+      padding: 0.55rem 1.4rem;
+      border: 2px solid var(--green);
+      color: var(--green);
+      font-size: 0.77rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      text-decoration: none;
+      border-radius: 2px;
+      transition: background 0.18s, color 0.18s;
+    }
+    .btn-outline:hover { background: var(--green); color: white; }
+
+    /* Footer */
+    footer {
+      background: var(--black);
+      color: #aaa;
+      font-size: 0.8rem;
+      padding: 2rem 1.5rem;
+      margin-top: 3rem;
+    }
+    .footer-inner {
+      max-width: var(--max);
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2rem;
+      justify-content: space-between;
+      align-items: flex-start;
+    }
+    .footer-brand { max-width: 320px; }
+    .footer-brand img { height: 34px; width: auto; filter: brightness(0) invert(1); margin-bottom: 0.75rem; display: block; }
+    .footer-brand p { line-height: 1.6; }
+    .footer-links h4 {
+      color: white;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 0.6rem;
+      font-weight: 700;
+    }
+    .footer-links ul { list-style: none; }
+    .footer-links li + li { margin-top: 0.35rem; }
+    .footer-links a { color: #aaa; text-decoration: none; }
+    .footer-links a:hover { color: var(--green-mid); text-decoration: underline; }
+    .footer-bottom {
+      max-width: var(--max);
+      margin: 1.25rem auto 0;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      padding-top: 0.85rem;
+      font-size: 0.72rem;
+      color: #666;
+    }
+
+    /* Responsive */
+    @media (max-width: 640px) {
+      .hero { padding: 1.5rem 1rem; }
+      main { padding: 2rem 1rem; }
+      .nav-inner { flex-wrap: wrap; gap: 0.75rem; }
+      nav { flex-wrap: wrap; gap: 0.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-inner">
+      <a class="logo-link" href="https://www.nciea.org" target="_blank" rel="noopener" aria-label="Center for Assessment home">
+        <img src="CFA_Logo_resized.svg" alt="Center for Assessment" />
+      </a>
+      <nav>
+        <a href="https://www.nciea.org/library/" target="_blank" rel="noopener">Resources</a>
+        <a href="https://www.nciea.org/blog/" target="_blank" rel="noopener">CenterLine Blog</a>
+        <a href="https://www.nciea.org/contact/" target="_blank" rel="noopener">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero — slim -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-bar"></div>
+      <div class="hero-text">
+        <div class="hero-eyebrow">Presentation Resources</div>
+        <h1>Artificial Intelligence in Large-Scale Assessment Programs</h1>
+        <div class="hero-meta">
+          <strong>Will Lor&#237; &amp; Nathan Dadey</strong>&ensp;&middot;&ensp;Center for Assessment
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="accent-line"></div>
+
+  <!-- Main -->
+  <main>
+
+    <div class="section-label">Presentation &amp; Research</div>
+    <h2>Key Resources</h2>
+
+    <div class="resources">
+
+      <!-- Slides -->
+      <a class="card" href="https://docs.google.com/presentation/d/1N4n42yeXwyCU3xa0Saq6DaH2FELiSavL0XzNqeNfruw/edit?usp=sharing" target="_blank" rel="noopener">
+        <div class="card-img-placeholder">
+          <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <rect x="4" y="8" width="40" height="28" rx="2" fill="rgba(255,255,255,0.2)" stroke="white" stroke-width="2"/>
+            <rect x="9" y="13" width="30" height="16" rx="1" fill="rgba(255,255,255,0.25)"/>
+            <line x1="18" y1="40" x2="30" y2="40" stroke="white" stroke-width="2" stroke-linecap="round"/>
+            <line x1="24" y1="36" x2="24" y2="40" stroke="white" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+          <span>Presentation Slides</span>
+        </div>
+        <div class="card-type">Google Slides</div>
+        <div class="card-body">
+          <h3>AI in Large-Scale Assessment Programs: Presentation Slides</h3>
+          <p>The full slide deck, organized around four stages of the assessment lifecycle where AI is reshaping practice and creating new possibilities for state education agencies.</p>
+          <span class="card-cta">Open in Google Slides</span>
+        </div>
+      </a>
+
+      <!-- Main paper -->
+      <a class="card" href="https://www.nciea.org/library/artificial-intelligence-in-large-scale-assessment-systems/" target="_blank" rel="noopener">
+        <img class="card-img"
+             src="AI-paper-header-image.jpg"
+             alt="Artificial Intelligence in Large-Scale Assessment Systems" />
+        <div class="card-type">Research Paper</div>
+        <div class="card-body">
+          <h3>Artificial Intelligence in Large-Scale Assessment Systems</h3>
+          <p>The paper underlying these slides. Examines AI applications across the full assessment lifecycle: construct definition, content development, field testing, administration, scoring, and reporting.</p>
+          <span class="card-cta">Read the Paper</span>
+        </div>
+      </a>
+
+      <!-- Contracts paper -->
+      <a class="card" href="https://www.nciea.org/library/artificial-intelligence-and-state-assessment-contracts/" target="_blank" rel="noopener">
+        <img class="card-img"
+             src="AI-contracts-header.jpg"
+             alt="Artificial Intelligence and State Assessment Contracts" />
+        <div class="card-type">Supporting Paper</div>
+        <div class="card-body">
+          <h3>Artificial Intelligence and State Assessment Contracts</h3>
+          <p>Translates technical AI guidance into clear contract language for state education agencies — a practical resource for writing and evaluating RFPs and procurement documents that involve AI.</p>
+          <span class="card-cta">Read the Paper</span>
+        </div>
+      </a>
+
+    </div>
+
+    <hr class="divider" />
+
+    <!-- Blog -->
+    <div class="section-label">CenterLine Blog</div>
+    <h2>AI Perspectives from the Center</h2>
+
+    <div class="blog-grid">
+
+      <a class="blog-card" href="https://www.nciea.org/blog/evaluating-generative-ai-feedback-in-classroom-assessment-a-meta-synthesis/" target="_blank" rel="noopener">
+        <div class="blog-meta">
+          <span class="blog-tag">Assessment</span>
+          Elie ChingYen Yu &middot; Oct 2025
+        </div>
+        <h3>Evaluating Generative AI Feedback in Classroom Assessment: A Meta-Synthesis</h3>
+        <p>Generative AI is increasingly used to provide feedback in classrooms, but how effective is it? A research synthesis examines the evidence.</p>
+        <span class="blog-link">Read More</span>
+      </a>
+
+      <a class="blog-card" href="https://www.nciea.org/blog/ai-in-schools-preserving-the-human-connection/" target="_blank" rel="noopener">
+        <div class="blog-meta">
+          <span class="blog-tag">Education Policy</span>
+          Laura Hamilton &middot; Jul 2025
+        </div>
+        <h3>Preserving the Human Connection in the Age of GenAI in Schools</h3>
+        <p>Generative AI cannot replace the relationships among adults and children that are crucial for healthy development and learning.</p>
+        <span class="blog-link">Read More</span>
+      </a>
+
+      <a class="blog-card" href="https://www.nciea.org/blog/ai-is-reshaping-education-work/" target="_blank" rel="noopener">
+        <div class="blog-meta">
+          <span class="blog-tag">Assessment</span>
+          Andr&#233; A. Rupp &middot; Jul 2024
+        </div>
+        <h3>No Escape from Artificial Intelligence in Education</h3>
+        <p>AI was an inescapable presence at NCME (15 sessions) and NCSA. A dispatch on how the educational measurement field is responding.</p>
+        <span class="blog-link">Read More</span>
+      </a>
+
+      <a class="blog-card" href="https://www.nciea.org/blog/ai-and-the-future-of-assessment/" target="_blank" rel="noopener">
+        <div class="blog-meta">
+          <span class="blog-tag">Assessment</span>
+          Andr&#233; A. Rupp &middot; Jan 2024
+        </div>
+        <h3>The Future of Assessment in the Age of Artificial Intelligence</h3>
+        <p>Google&#8217;s Gemini release showcases AI&#8217;s potential to reshape educational assessment&#8202;&#8212;&#8202;a call for openness alongside careful risk management.</p>
+        <span class="blog-link">Read More</span>
+      </a>
+
+      <a class="blog-card" href="https://www.nciea.org/blog/ready-or-not-ai-is-changing-assessment-and-accountability/" target="_blank" rel="noopener">
+        <div class="blog-meta">
+          <span class="blog-tag">Accountability</span>
+          Andr&#233; A. Rupp &amp; Will Lor&#237; &middot; Apr 2023
+        </div>
+        <h3>Ready or Not: AI Is Changing Assessment and Accountability</h3>
+        <p>An exploration of the risks and opportunities of AI across 10 areas of K&#8211;12 assessment and accountability work&#8202;&#8212;&#8202;the companion blog to the supporting paper above.</p>
+        <span class="blog-link">Read More</span>
+      </a>
+
+    </div>
+
+    <div class="view-all-wrap">
+      <a class="btn-outline" href="https://www.nciea.org/blog/tag/ai-artificial-intelligence/" target="_blank" rel="noopener">
+        View All AI Posts on the CenterLine Blog &rarr;
+      </a>
+    </div>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <img src="CFA_Logo_resized.svg" alt="Center for Assessment" />
+        <p>We partner with states and districts to design, implement, and evaluate assessment and accountability systems that support meaningful student learning.</p>
+      </div>
+      <div class="footer-links">
+        <h4>On This Page</h4>
+        <ul>
+          <li><a href="https://docs.google.com/presentation/d/1N4n42yeXwyCU3xa0Saq6DaH2FELiSavL0XzNqeNfruw/edit?usp=sharing" target="_blank" rel="noopener">Presentation Slides</a></li>
+          <li><a href="https://www.nciea.org/library/artificial-intelligence-in-large-scale-assessment-systems/" target="_blank" rel="noopener">AI in Large-Scale Assessment (Paper)</a></li>
+          <li><a href="https://www.nciea.org/library/artificial-intelligence-and-state-assessment-contracts/" target="_blank" rel="noopener">AI and State Assessment Contracts (Paper)</a></li>
+          <li><a href="https://www.nciea.org/blog/tag/ai-artificial-intelligence/" target="_blank" rel="noopener">AI Blog Posts</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Center for Assessment</h4>
+        <ul>
+          <li><a href="https://www.nciea.org" target="_blank" rel="noopener">nciea.org</a></li>
+          <li><a href="https://www.nciea.org/library/" target="_blank" rel="noopener">Resources Library</a></li>
+          <li><a href="https://www.nciea.org/blog/" target="_blank" rel="noopener">CenterLine Blog</a></li>
+          <li><a href="https://www.nciea.org/contact/" target="_blank" rel="noopener">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      &copy; 2026 National Center for the Improvement of Educational Assessment, Inc. All rights reserved.
+    </div>
+  </footer>
+
+</body>
+</html>
